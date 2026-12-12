@@ -4,7 +4,8 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 
 export async function loadCompetitionModel() {
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync('/models/bmw-competition.glb');
+  const modelUrl = new URL(`${import.meta.env.BASE_URL}models/bmw-competition.glb`, window.location.href);
+  const gltf = await loader.loadAsync(modelUrl.href);
   const model = gltf.scene;
   model.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(model), size = bounds.getSize(new THREE.Vector3()), center = bounds.getCenter(new THREE.Vector3());

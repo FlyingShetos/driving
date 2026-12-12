@@ -6,7 +6,7 @@ A browser-based 3D highway driving simulator built with Three.js and Vite. It in
 
 ```sh
 npm install
-npm run dev
+npm start
 ```
 
 `npm run build` creates the production build. `npm test` runs the physics tests.
