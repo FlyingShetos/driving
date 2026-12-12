@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111719" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="APEX — a hands-on, manual transmission driving simulator. Find the bite point and take the long way home." />
+    <title>APEX — Drive Manual.</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="Interactive 3D coastal highway driving simulator"></div>
+      <div class="cinema-vignette" aria-hidden="true"></div>
+      <div class="top-shade" aria-hidden="true"></div>
+      <div class="bottom-shade" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="APEX home">
+          <svg class="brand-mark" viewBox="0 0 36 34" fill="none" aria-hidden="true"><path d="M17.8 2 1 31h8.4L22 9.3 17.8 2Z" fill="currentColor"/><path d="m23.4 13.3-4.1 7.1 6.2 10.7H35L23.4 13.3Z" fill="currentColor"/><path d="M14 25h10.3l3.2 6H10.5l3.5-6Z" fill="currentColor"/></svg>
+          <span class="brand-name">APEX<span>.</span></span>
+          <span class="brand-divider"></span>
+          <span class="brand-tag">DRIVE<br />MANUAL.</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-item active" id="nav-drive"><span class="nav-dot"></span> FREE DRIVE</button>
+          <button class="nav-item" id="nav-garage">GARAGE</button>
+          <button class="nav-item" id="nav-controls">HOW TO DRIVE <i data-icon="arrow-up-right"></i></button>
+        </nav>
+        <div class="header-actions">
+          <span class="live-indicator"><span></span> LIVE SIMULATION</span>
+          <button class="icon-button" id="sound-button" aria-label="Toggle sound" title="Toggle sound (M)"><i data-icon="volume"></i></button>
+          <button class="icon-button fullscreen-button" id="fullscreen-button" aria-label="Toggle fullscreen" title="Fullscreen"><i data-icon="expand"></i></button>
+          <button class="pause-button" id="pause-button" aria-label="Pause simulation" title="Pause (P / Esc)"><i data-icon="pause"></i><span>PAUSE</span></button>
+        </div>
+      </header>
+
+      <section class="location-panel" aria-label="Current route">
+        <div class="eyebrow"><span></span> THE LONG WAY HOME <b> / 01</b></div>
+        <h1>COASTAL HIGHWAY<span>.</span></h1>
+        <div class="location-meta"><i data-icon="pin"></i> PACIFIC COAST <span class="meta-dot">·</span> <i data-icon="sun"></i> GOLDEN HOUR <span class="temperature">24°</span></div>
+      </section>
+
+      <aside class="map-panel" aria-label="Route minimap">
+        <div class="map-heading"><span><i data-icon="route"></i> ROUTE 01</span><span class="north">N <i data-icon="north"></i></span></div>
+        <svg class="minimap" viewBox="0 0 220 108" fill="none" aria-hidden="true">
+          <defs><pattern id="map-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern><linearGradient id="map-road" x1="90" y1="110" x2="140" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fa7946"/><stop offset="1" stop-color="#d2b197"/></linearGradient></defs>
+          <rect width="220" height="108" fill="url(#map-grid)"/>
+          <path d="M0 26c28 13 34 20 49 11 17-11 31-9 38 0s15 18 26 14M0 72c24-7 32 9 49 10s26-8 37-5M163 0c-8 20 3 29 14 40s26 13 43 10M173 108c-9-20-1-36 14-46s23-4 33-17" stroke="#536063" stroke-opacity=".45" stroke-width="1"/>
+          <path d="M89 117c0-22 6-30 17-42s14-23 10-35-10-22-2-40" stroke="#080e12" stroke-width="13"/>
+          <path d="M89 117c0-22 6-30 17-42s14-23 10-35-10-22-2-40" stroke="#607078" stroke-width="7"/>
+          <path d="M89 117c0-22 6-30 17-42s14-23 10-35-10-22-2-40" stroke="#151f24" stroke-width="4"/>
+          <path d="M89 117c0-22 6-30 17-42s14-23 10-35-10-22-2-40" stroke="url(#map-road)" stroke-width="2" stroke-dasharray="3 4"/>
+          <circle cx="102" cy="79" r="12" fill="#ff7642" fill-opacity=".12"/><circle cx="102" cy="79" r="7" fill="#ff7642" fill-opacity=".2"/>
+          <path d="m102 72 5 13-5-3-5 3 5-13Z" fill="#ff8755" stroke="#ffab82" stroke-width=".6"/>
+          <circle cx="116" cy="29" r="3" fill="#e2e4dc"/>
+        </svg>
+        <div class="map-footer"><span><b></b> NORTHBOUND</span><span id="map-distance">0.0 KM</span></div>
+      </aside>
+
+      <div class="vehicle-tag"><span class="m-stripes"><i></i><i></i><i></i></span><div><strong>BMW M3 COMPETITION</strong><span>503 HP <b>·</b> REAR-WHEEL DRIVE</span></div></div>
+
+      <div class="scene-caption" aria-hidden="true"><span></span> BUILT FOR THE FEELING<span></span></div>
+
+      <div class="drive-hint" id="drive-hint"><div class="hint-icon"><i data-icon="spark"></i></div><div><strong id="hint-title">LET’S GET MOVING.</strong><span id="hint-text">Hold <kbd>SHIFT</kbd> + <kbd>E</kbd> to select first gear.</span></div><button id="dismiss-hint" aria-label="Dismiss driving hint"><i data-icon="x"></i></button></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"><i data-icon="info"></i><span></span></div>
+
+      <section class="transmission-panel hud-panel" aria-label="Transmission and clutch">
+        <div class="panel-heading"><span><i data-icon="gear"></i> TRANSMISSION</span><span class="manual-tag">6-SPEED MANUAL</span></div>
+        <div class="transmission-main"><div class="gear-display"><span id="gear-value">N</span><small>GEAR</small></div><div class="gear-info"><div class="engine-status" id="engine-status"><span></span> ENGINE RUNNING</div><div class="gear-sequence" aria-label="Gear selection"><button data-gear="0" class="selected" title="Neutral (0)">N</button><button data-gear="1" title="1st gear (1)">1</button><button data-gear="2" title="2nd gear (2)">2</button><button data-gear="3" title="3rd gear (3)">3</button><button data-gear="4" title="4th gear (4)">4</button><button data-gear="5" title="5th gear (5)">5</button><button data-gear="6" title="6th gear (6)">6</button></div><div class="shift-hint"><i data-icon="shift"></i> <kbd>Q</kbd> / <kbd>E</kbd> TO SHIFT</div></div></div>
+        <div class="clutch-header"><span>CLUTCH <i data-icon="info"></i></span><span id="clutch-label">RELEASED <b>0%</b></span></div>
+        <div class="clutch-control"><div class="clutch-track"><div class="clutch-fill" id="clutch-fill"></div><div class="bite-marker"><span></span></div></div><input id="clutch-slider" type="range" min="0" max="100" value="0" aria-label="Clutch pedal: drag to feather or hold Shift"/><div class="clutch-scale"><span>ENGAGED</span><span class="bite-label">BITE POINT</span><span>DEPRESSED</span></div></div>
+      </section>
+
+      <div class="camera-control"><button id="camera-button" title="Change camera (C)"><i data-icon="camera"></i><span id="camera-label">THIRD PERSON</span><kbd>C</kbd></button></div>
+
+      <section class="speed-panel hud-panel" aria-label="Speed and engine RPM">
+        <div class="speed-top"><span><i data-icon="gauge"></i> TELEMETRY</span><span class="drive-mode"><b></b> RWD</span></div>
+        <div class="speedometer">
+          <svg class="tachometer" viewBox="0 0 260 170" aria-hidden="true"><defs><linearGradient id="tach-gradient" x1="25" y1="150" x2="235" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#ff7544"/><stop offset="1" stop-color="#ffaf72"/></linearGradient></defs><path class="tach-track" d="M34 137 A96 96 0 0 1 226 137"/><path class="tach-redline" d="M198 69 A96 96 0 0 1 226 137"/><path id="tach-progress" d="M34 137 A96 96 0 0 1 226 137" pathLength="100"/><g class="tach-ticks" id="tach-ticks"></g><g class="tach-numbers"><text x="25" y="153">0</text><text x="23" y="89">2</text><text x="76" y="29">4</text><text x="173" y="29">6</text><text x="229" y="89">8</text></g><circle id="tach-dot" cx="34" cy="137" r="3.4" fill="#ffd1a9"/></svg>
+          <div class="speed-reading"><span id="speed-value">0</span><span class="speed-unit">KM/H</span></div>
+          <div class="rpm-reading"><span id="rpm-value">850</span> <span>RPM</span></div>
+        </div>
+        <div class="speed-footer"><span><i data-icon="fuel"></i> <b>78</b><small>%</small></span><span><i data-icon="road"></i> <b id="distance-value">0.0</b><small> KM</small></span></div>
+      </section>
+
+      <footer class="control-bar"><div class="control-bar-left"><span class="version-dot"></span> APEX <span> / </span> 1.0</div><div class="key-hints"><div><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>DRIVE</span></div><div><kbd>SHIFT</kbd><span>CLUTCH</span></div><div><span class="key-group"><kbd>Q</kbd><kbd>E</kbd></span><span>SHIFT</span></div><div><kbd>C</kbd><span>CAMERA</span></div><div><kbd>SPACE</kbd><span>HANDBRAKE</span></div><div class="more-controls"><button id="all-controls">ALL CONTROLS <i data-icon="arrow-up-right"></i></button></div></div><div class="control-bar-right"><i data-icon="headphones"></i> BETTER WITH SOUND</div></footer>
+
+      <div class="touch-controls" aria-label="Touch driving controls"><div><button data-key="a" aria-label="Steer left">‹</button><button data-key="d" aria-label="Steer right">›</button></div><div><button data-key="shift" class="touch-clutch">CLUTCH</button><button data-action="shift-down" aria-label="Shift down">−</button><button data-action="shift-up" aria-label="Shift up">+</button></div><div><button data-key="s" aria-label="Brake">BRAKE</button><button data-key="w" class="touch-throttle" aria-label="Throttle">GAS</button></div></div>
+
+      <div class="modal-backdrop" id="modal-backdrop" hidden>
+        <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close icon-button" id="modal-close" aria-label="Close"><i data-icon="x"></i></button><div id="modal-content"></div></section>
+      </div>
+      <div class="loading" id="loading"><div class="loading-mark">A<span>.</span></div><span>FIND YOUR BITE POINT<span>.</span></span><div class="loading-track"><i></i></div></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
